@@ -141,8 +141,6 @@ the fork is built with JDK 21, and mixing its `flink-dist` jar with the stock
 
 ### In the DDPS repository
 
-* `docs/content/flink/flink_handover.adoc`: start here; how the fork, the adapter and the frontend
-  fit together, what is finished and what is open.
 * `docs/content/flink/`: setup guides (local and Docker) and the REST API guide with example responses.
 * `flink/adapter`: the REST adapter that turns the `channels` of this fork into a live graph with
   rates for the frontend.
