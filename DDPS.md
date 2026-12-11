@@ -141,9 +141,13 @@ the fork is built with JDK 21, and mixing its `flink-dist` jar with the stock
 
 ### In the DDPS repository
 
+* `docs/content/flink/flink_handover.adoc`: start here; how the fork, the adapter and the frontend
+  fit together, what is finished and what is open.
 * `docs/content/flink/`: setup guides (local and Docker) and the REST API guide with example responses.
-* `flink/check_channels.sh`: prints the measured channels of a running job and checks them against
-  `numRecordsOut`.
+* `flink/adapter`: the REST adapter that turns the `channels` of this fork into a live graph with
+  rates for the frontend.
+* `flink_benchmark/`: Docker Compose setup that runs this fork from the release archive, together
+  with the adapter and an example job.
 
 ## Moving to a new Flink version
 
@@ -158,6 +162,8 @@ Conflicts are most likely in `StreamTask.createRecordWriter` and the REST messag
 ## Limitations
 
 * Chained operators have no channel, so there is no edge between them.
+* The counters belong to one execution attempt: after a restart they start from 0 (the data set
+  ids stay the same).
 * Finished subtasks have no `channels`: the gauges are removed with the task.
 * The first REST request after a job starts may return no values: it starts Flink's metric fetcher.
   Repeat the request after a moment.
